@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>现代化评论系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="comment-system.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.5/dist/purify.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-comments"></i>
+                    <h1>CommentHub</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="content-wrapper">
+                <!-- 文章内容示例 -->
+                <article class="demo-article">
+                    <h2>现代化评论系统演示</h2>
+                    <p>这是一个完整的评论系统框架演示，展示了丰富的功能和现代化的UI设计。</p>
+                    <p>系统支持用户注册、登录、评论发布、回复、点赞、分享、搜索、筛选等完整功能。</p>
+                </article>
+
+                <!-- 评论系统容器 -->
+                <div id="commentSystem" class="comment-system-container">
+                    <!-- 评论系统将在这里渲染 -->
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>现代化评论系统框架 &copy; 2023 | 采用模块化设计，易于集成和扩展</p>
+        </footer>
+    </div>
+
+    <!-- 模态框模板 -->
+    <template id="modalTemplate">
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title"></h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </template>
+
+    <script src="comment-system.js"></script>
+    <script>
+        // 初始化评论系统
+        document.addEventListener('DOMContentLoaded', function() {
+            const commentSystem = new ModernCommentSystem({
+                container: '#commentSystem',
+                apiUrl: 'http://localhost:3000/api', // 后端API地址
+                siteId: 'demo-site',
+                enableRealtime: true, // 启用实时更新
+                allowMarkdown: true,  // 允许Markdown
+                maxCommentLength: 2000,
+                pageSize: 10,
+                
+                // 回调函数
+                onCommentPosted: (comment) => {
+                    console.log('评论已发布:', comment);
+                },
+                onError: (error) => {
+                    console.error('系统错误:', error);
+                }
+            });
+
+            // 初始化系统
+            commentSystem.init();
+
+            // 主题切换
+            document.getElementById('themeToggle').addEventListener('click', function() {
+                document.body.classList.toggle('dark-theme');
+                const icon = this.querySelector('i');
+                if (document.body.classList.contains('dark-theme')) {
+                    icon.className = 'fas fa-sun';
+                } else {
+                    icon.className = 'fas fa-moon';
+                }
+            });
+
+            // 全局对象，便于调试
+            window.commentSystem = commentSystem;
+        });
+    </script>
+</body>
+</html>
